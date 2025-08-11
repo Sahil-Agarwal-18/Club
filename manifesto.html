@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahil Agarwal - VP Technology & Innovation Club Manifesto</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1A365D;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 50%, #87CEEB 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.3;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid;
+            border-image: linear-gradient(45deg, #FF69B4, #DDA0DD, #4682B4) 1;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #FF69B4, #4682B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .initiatives-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 100%;
+        }
+
+        .initiative-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+            height: auto;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .initiative-card:nth-child(1) {
+            border-left-color: #FF69B4;
+            background: linear-gradient(135deg, #fff 0%, #fff5f8 100%);
+        }
+
+        .initiative-card:nth-child(2) {
+            border-left-color: #4682B4;
+            background: linear-gradient(135deg, #fff 0%, #f0f8ff 100%);
+        }
+
+        .initiative-card:nth-child(3) {
+            border-left-color: #DDA0DD;
+            background: linear-gradient(135deg, #fff 0%, #faf0ff 100%);
+        }
+
+        .initiative-card:nth-child(4) {
+            border-left-color: #FFD700;
+            background: linear-gradient(135deg, #fff 0%, #fffdf0 100%);
+        }
+
+        .initiative-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .achievement-badge {
+            background: white;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 3px solid;
+        }
+
+        .achievement-badge:nth-child(1) { border-color: #FF69B4; }
+        .achievement-badge:nth-child(2) { border-color: #4682B4; }
+        .achievement-badge:nth-child(3) { border-color: #DDA0DD; }
+        .achievement-badge:nth-child(4) { border-color: #FFD700; }
+        .achievement-badge:nth-child(5) { border-color: #FF8FA3; }
+        .achievement-badge:nth-child(6) { border-color: #6495ED; }
+
+        .achievement-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .icon-wrapper {
+            display: inline-block;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        /* PDF Optimization */
+        @media print {
+            body { 
+                background: white !important;
+                font-size: 12px;
+                line-height: 1.4;
+            }
+            
+            .initiatives-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 1.5rem !important;
+                page-break-inside: avoid;
+            }
+            
+            .initiative-card {
+                min-height: 180px !important;
+                padding: 1.5rem !important;
+                page-break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+            
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            .header-gradient {
+                background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 50%, #87CEEB 100%) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .initiatives-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header-gradient py-16 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-8">
+                <img src="https://page.gensparksite.com/v1/base64_upload/ec0ec354f4ee9f085b056fdc9af39a34" 
+                     alt="Sahil Agarwal" class="profile-image mx-auto">
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4" style="font-family: 'Poppins', sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                Sahil Agarwal
+            </h1>
+            <p class="text-xl md:text-2xl text-white font-semibold" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">
+                VP Technology & Innovation Club
+            </p>
+            <div class="mt-8 max-w-4xl mx-auto">
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 border border-white border-opacity-30">
+                    <h2 class="text-2xl font-bold text-white mb-4">
+                        <i class="fas fa-rocket mr-3"></i>Vision for the Position
+                    </h2>
+                    <p class="text-white text-lg leading-relaxed">
+                        Build a vibrant, inclusive community that champions the practical application of technology and innovation across diverse fields such as Finance, Marketing, and Entrepreneurship. Foster a culture of hands-on learning, creativity, and collaboration that empowers members to stay ahead in today's fast-evolving tech landscape and apply innovative solutions to real-world challenges.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ideas & Initiatives Section -->
+    <div class="py-16 px-6 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-title gradient-text">
+                <i class="fas fa-lightbulb mr-4"></i>Ideas & Initiatives for the Year Ahead
+            </h2>
+            
+            <div class="initiatives-grid">
+                <div class="initiative-card">
+                    <div>
+                        <div class="icon-wrapper bg-pink-100 text-pink-600">
+                            <i class="fas fa-chalkboard-teacher text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Interdisciplinary Workshops</h3>
+                        <p class="text-gray-600">Conduct engaging, interactive workshops showcasing the use of technology and innovation in domains like Finance and Marketing, providing members with actionable skills beyond theory.</p>
+                    </div>
+                </div>
+
+                <div class="initiative-card">
+                    <div>
+                        <div class="icon-wrapper bg-blue-100 text-blue-600">
+                            <i class="fas fa-microphone text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Guest Speaker Series</h3>
+                        <p class="text-gray-600">Host inspiring sessions featuring ISB alumni and industry experts who will share their journeys, insights, and cutting-edge innovations to motivate and guide our members.</p>
+                    </div>
+                </div>
+
+                <div class="initiative-card">
+                    <div>
+                        <div class="icon-wrapper bg-purple-100 text-purple-600">
+                            <i class="fas fa-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Hackathons & Innovation Challenges</h3>
+                        <p class="text-gray-600">Organize fun, competitive hackathons and innovation challenges that promote creativity, learning, and teamwork within the club.</p>
+                    </div>
+                </div>
+
+                <div class="initiative-card">
+                    <div>
+                        <div class="icon-wrapper bg-yellow-100 text-yellow-600">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Collaborative Learning Environment</h3>
+                        <p class="text-gray-600">Establish a supportive space for peer learning and tech support, covering syllabus topics as well as emerging trends in technology and innovation to help everyone grow together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Awards & Achievements Section -->
+    <div class="py-16 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-title gradient-text">
+                <i class="fas fa-trophy mr-4"></i>Awards & Achievements
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 justify-items-center">
+                <div class="achievement-badge">
+                    <i class="fas fa-users text-2xl text-pink-500 mb-2"></i>
+                    <span class="font-bold text-pink-500 text-lg">4,200+</span>
+                    <span class="text-xs text-gray-600 text-center">HackUST Participants</span>
+                </div>
+                
+                <div class="achievement-badge">
+                    <i class="fas fa-graduation-cap text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-blue-500 text-lg">150+</span>
+                    <span class="text-xs text-gray-600 text-center">GDSC Workshop Attendees</span>
+                </div>
+                
+                <div class="achievement-badge">
+                    <i class="fas fa-mobile-alt text-2xl text-purple-500 mb-2"></i>
+                    <span class="font-bold text-purple-500 text-lg">4,000+</span>
+                    <span class="text-xs text-gray-600 text-center">App Users</span>
+                </div>
+                
+                <div class="achievement-badge">
+                    <i class="fas fa-file-alt text-2xl text-yellow-500 mb-2"></i>
+                    <span class="font-bold text-yellow-500 text-lg">Multiple</span>
+                    <span class="text-xs text-gray-600 text-center">Research Papers</span>
+                </div>
+                
+                <div class="achievement-badge">
+                    <i class="fas fa-globe text-2xl text-pink-400 mb-2"></i>
+                    <span class="font-bold text-pink-400 text-lg">Global</span>
+                    <span class="text-xs text-gray-600 text-center">Internship Experience</span>
+                </div>
+                
+                <div class="achievement-badge">
+                    <i class="fas fa-user-tie text-2xl text-blue-400 mb-2"></i>
+                    <span class="font-bold text-blue-400 text-lg">50+</span>
+                    <span class="text-xs text-gray-600 text-center">Peers Mentored</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Me Section -->
+    <div class="py-16 px-6 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title gradient-text">
+                <i class="fas fa-user mr-4"></i>About Me
+            </h2>
+            
+            <div class="card p-8">
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    I'm <strong>Sahil Agarwal</strong>, an ISB candidate passionate about leveraging technology and innovation to solve real-world problems. I hold a major in Computer Science with minors in Business and Mathematics from The Hong Kong University of Science and Technology, which has equipped me with strong technical and analytical foundations.
+                </p>
+                
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    Before joining ISB, I worked as an Associate Product Manager where I combined technical knowledge with product strategy to deliver impactful solutions. My diverse internship experiences span roles as a Web Developer, Software Developer, and Data Engineer across different countries, broadening my technical expertise and cross-cultural understanding.
+                </p>
+                
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    I enjoy collaborating across domains and am committed to creating meaningful learning experiences and fostering a supportive tech community. Known for my proactive approach and organizational skills, I'm eager to contribute positively as your VP.
+                </p>
+                
+                <div class="mt-8 flex flex-wrap gap-4 justify-center">
+                    <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full font-semibold">Computer Science</span>
+                    <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full font-semibold">Product Management</span>
+                    <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full font-semibold">Leadership</span>
+                    <span class="px-4 py-2 bg-yellow-100 text-yellow-700 rounded-full font-semibold">Innovation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="py-8 bg-gray-800 text-white text-center">
+        <p class="text-lg font-semibold mb-2">Ready to innovate together?</p>
+        <p class="gradient-text text-xl font-bold">Vote Sahil Agarwal for VP Technology & Innovation Club</p>
+    </div>
+</body>
+</html>
